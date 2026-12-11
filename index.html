@@ -162,23 +162,9 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 
 /* The live map */
 .map { display: grid; gap: 1rem; min-width: 0; background: var(--ground); border-radius: 22px; padding: clamp(1rem, 2.5vw, 1.5rem); }
-.map svg { width: 100%; max-width: 100%; height: auto; display: block; background: var(--map-block); border-radius: 14px; }
-.map-frame { display: grid; }
-.map .street { stroke: var(--map-street); fill: none; }
-.map .plaza { fill: var(--map-street); }
-.map .pave { fill: none; stroke: var(--map-block); stroke-width: 1.5; opacity: 0.5; }
-.spot { cursor: pointer; }
-.spot .ring { fill: var(--ink); stroke: var(--ink); stroke-width: 2; transition: fill 200ms ease, stroke 200ms ease; }
-.spot-label { font: 600 15px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--map-street); stroke-width: 4px; }
-.spot[aria-pressed="true"] .ring { fill: var(--accent); stroke: var(--accent); }
-.spot[aria-pressed="true"] .spot-label { fill: var(--accent); }
-.spot:focus-visible { outline: none; }
-.spot:focus-visible .ring { stroke: var(--gold); stroke-width: 5; }
-.palanquin { transition: transform 1.6s var(--ease-in-out); }
-.palanquin rect { fill: var(--accent); }
-.map.meeting .pl-a { transform: translate(var(--ax), var(--ay)); }
-.map.meeting .pl-b { transform: translate(var(--bx), var(--by)); }
-@media (prefers-reduced-motion: reduce) { .palanquin { transition: none; } }
+.map-frame { position: relative; aspect-ratio: 6 / 5; border-radius: 14px; overflow: hidden; background: var(--map-block); }
+@media (max-width: 520px) { .map-frame { aspect-ratio: 1 / 1; } }
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .map-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .map-tabs button { font: 600 var(--t-small)/1 var(--body); cursor: pointer; color: var(--ink); background: var(--ground-2); border: 0; border-radius: 999px; padding: 0.7em 1.05em; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
 .map-tabs button:active { transform: scale(0.97); }
@@ -188,6 +174,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .map-caption b { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
 .map-caption p { color: var(--ink-2); }
 .map-note { font-size: 0.82rem; color: var(--ink-2); }
+.map-note a { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; }
 
 /* What we do: a row of services */
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
@@ -337,43 +324,13 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     <div class="wrap">
       <div class="sec-head">
         <h2 class="rise">From the temples to the bazaar</h2>
-        <p class="lead rise" style="--i:1">Tap a place on the drawing of the square to read about it, or press Dya Lwakegu to see the palanquins meet.</p>
+        <p class="lead rise" style="--i:1">Find Ason on the map, and tap a place below to read about it.</p>
       </div>
       <div class="strip-grid">
       <figure class="map rise" id="map" aria-labelledby="map-title">
-        <div class="map-frame"><svg viewBox="0 0 600 520" role="img" aria-labelledby="map-svg-title">
-          <title id="map-svg-title">Drawing of Ason square with six streets meeting at its centre</title>
-          <g class="streets">
-            <line class="street" x1="300" y1="260" x2="300" y2="-20" stroke-width="54"/>
-            <line class="street" x1="300" y1="260" x2="640" y2="70" stroke-width="44"/>
-            <line class="street" x1="300" y1="260" x2="640" y2="420" stroke-width="48"/>
-            <line class="street" x1="300" y1="260" x2="360" y2="560" stroke-width="40"/>
-            <line class="street" x1="300" y1="260" x2="-40" y2="470" stroke-width="46"/>
-            <line class="street" x1="300" y1="260" x2="-40" y2="120" stroke-width="42"/>
-          </g>
-          <path class="plaza" d="M222 186 L372 176 L404 252 L380 338 L238 346 L196 262 Z"/>
-          <g class="pave">
-            <path d="M232 214 L392 206 M214 244 L402 238 M206 274 L398 270 M214 304 L392 302 M226 330 L384 330"/>
-          </g>
-          <g class="palanquin pl-a" style="--ax: 150px; --ay: -66px">
-            <rect x="96" y="360" width="44" height="26" rx="13" transform="rotate(-32 118 373)"/>
-          </g>
-          <g class="palanquin pl-b" style="--bx: -182px; --by: -54px">
-            <rect x="492" y="348" width="44" height="26" rx="13" transform="rotate(25 514 361)"/>
-          </g>
-          <g class="spot" role="button" tabindex="0" aria-pressed="false" data-spot="annapurna" aria-label="Annapurna Ajima temple">
-            <rect class="ring" x="287.0" y="249.0" width="26" height="26" transform="rotate(45 300 262)"/>
-            <text class="spot-label" x="322" y="267" text-anchor="start">Annapurna Ajima</text>
-          </g>
-          <g class="spot" role="button" tabindex="0" aria-pressed="false" data-spot="ganesh" aria-label="Ganesh temple">
-            <rect class="ring" x="291.0" y="187.0" width="18" height="18" transform="rotate(45 300 196)"/>
-            <text class="spot-label" x="316" y="201" text-anchor="start">Ganesh</text>
-          </g>
-          <g class="spot" role="button" tabindex="0" aria-pressed="false" data-spot="narayan" aria-label="Narayan temple">
-            <rect class="ring" x="232.0" y="206.0" width="16" height="16" transform="rotate(45 240 214)"/>
-            <text class="spot-label" x="226" y="219" text-anchor="end">Narayan</text>
-          </g>
-        </svg></div>
+        <div class="map-frame">
+          <iframe src="https://maps.google.com/maps?q=Asan+Tole,+Kathmandu&amp;z=18&amp;output=embed" title="Google Map of Ason square, Kathmandu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
         <div class="map-tabs" role="group" aria-label="Explore the square">
           <button type="button" aria-pressed="true" data-spot="square">The square</button>
           <button type="button" aria-pressed="false" data-spot="annapurna">Annapurna Ajima</button>
@@ -385,7 +342,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <b id="map-title">Six streets, one square</b>
           <p>Six streets converge in Ason, and its bazaar sells everything from grain, spices and textiles to electronics and bullion.</p>
         </figcaption>
-        <p class="map-note">Drawing, not to scale. Places follow the descriptions on Wikipedia's Asan page.</p>
+        <p class="map-note"><a href="https://www.google.com/maps/search/?api=1&amp;query=Asan+Tole,+Kathmandu" target="_blank" rel="noopener">Open in Google Maps</a>. Place notes follow Wikipedia's Asan page.</p>
       </figure>
         <div class="strip-photos">
           <figure class="rise" style="--i:1">
@@ -563,17 +520,11 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   var controls = map.querySelectorAll('[data-spot]');
   function show(key) {
     controls.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-spot') === key)); });
-    map.classList.toggle('meeting', key === 'dya');
     cap.querySelector('b').textContent = info[key][0];
     cap.querySelector('p').textContent = info[key][1];
   }
   controls.forEach(function (c) {
     c.addEventListener('click', function () { show(c.getAttribute('data-spot')); });
-    if (c.tagName.toLowerCase() === 'g') {
-      c.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c.getAttribute('data-spot')); }
-      });
-    }
   });
 
   if (!('IntersectionObserver' in window)) return;
