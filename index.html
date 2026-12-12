@@ -30,7 +30,6 @@
   --map-block: #efdcb6;
   --map-street: #fffaf0;
   --logo-bg: transparent;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23b10f1b' stroke-opacity='0.1' stroke-width='1'%3E%3Cpath d='M0 0L24 24M24 0L0 24'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='24' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='24' r='1.6'/%3E%3Ccircle cx='24' cy='24' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   --ph-bg: #fff0b8;
   --ph-ink: #5e4100;
   --ph-line: #c08a12;
@@ -52,7 +51,6 @@
     --gold: #d8a700; --on-gold: #1d0f01; --lotus: #e7899a; --lotus-field: #33171b;
     --wood: #4d2a16; --footer: #0c0807; --on-footer: #fbf0df; --on-footer-2: #bda896;
     --map-block: #3a2717; --map-street: #170e0a; --logo-bg: #fffaf0;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23f3be0a' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 0L24 24M24 0L0 24'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='24' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='24' r='1.6'/%3E%3Ccircle cx='24' cy='24' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
     --ph-bg: #3b2c0b; --ph-ink: #f7d978; --ph-line: #b0841f;
     color-scheme: dark;
   }
@@ -63,7 +61,6 @@
   --gold: #d8a700; --on-gold: #1d0f01; --lotus: #e7899a; --lotus-field: #33171b;
   --wood: #4d2a16; --footer: #0c0807; --on-footer: #fbf0df; --on-footer-2: #bda896;
   --map-block: #3a2717; --map-street: #170e0a; --logo-bg: #fffaf0;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23f3be0a' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 0L24 24M24 0L0 24'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='24' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='24' r='1.6'/%3E%3Ccircle cx='24' cy='24' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   --ph-bg: #3b2c0b; --ph-ink: #f7d978; --ph-line: #b0841f;
   color-scheme: dark;
 }
@@ -72,8 +69,6 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: var(--t-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-/* Newar-style pattern: fine carved-window screen (tiki jhya), over the page colour */
-body, .strip { background-image: var(--pattern); background-size: 24px 24px; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
 .wrap { max-width: 76rem; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 @media (max-width: 480px) { .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
