@@ -1,0 +1,20 @@
+[
+  {
+    "src": "assets/ason-annapurna-temple.webp",
+    "alt": { "en": "The two-tiered Annapurna Ajima temple in Ason, with sellers of marigold garlands sitting in front", "ne": "असनको दुईतले अन्नपूर्ण अजिमा मन्दिर, अगाडि सयपत्रीका माला बेच्नेहरू बसेका" },
+    "caption": { "en": "The Annapurna Ajima temple", "ne": "अन्नपूर्ण अजिमाको मन्दिर" },
+    "credit": null
+  },
+  {
+    "src": "assets/ason-market.webp",
+    "alt": { "en": "A crowded stall in Ason piled with fruit, nuts and clay oil lamps", "ne": "फलफूल, मेवा र माटाका दियोले भरिएको असनको एउटा पसल" },
+    "caption": { "en": "A stall in the Ason bazaar", "ne": "असन बजारको एउटा पसल" },
+    "credit": null
+  },
+  {
+    "src": "assets/ason-square-aerial.webp",
+    "alt": { "en": "Crowds and stalls in Ason square seen from a rooftop", "ne": "छतबाट देखिएको असन चोकको भीड र पसलहरू" },
+    "caption": { "en": "Ason square from above", "ne": "माथिबाट देखिएको असन चोक" },
+    "credit": null
+  }
+]

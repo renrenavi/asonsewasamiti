@@ -236,7 +236,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .foot-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
 @media (max-width: 880px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .foot-cols { grid-template-columns: 1fr; } }
-.foot-brand { display: grid; gap: 1rem; justify-items: start; }
+.foot-brand { display: grid; gap: 1rem; justify-items: start; align-content: start; }
 .foot-brand .badge { background: #fffaf0; border-radius: 14px; padding: 10px; line-height: 0; }
 .foot-brand img { height: 120px; width: auto; display: block; }
 .foot-brand p { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; }
@@ -253,6 +253,70 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 @media (hover: hover) and (pointer: fine) { .lang-btn:hover { background: var(--map-block); } }
 :root[lang="ne"] h1, :root[lang="ne"] h2 { letter-spacing: 0; line-height: 1.3; }
 :root[lang="ne"] h3, :root[lang="ne"] .lead { line-height: 1.5; }
+
+/* New sections: keep their grids inside the page width */
+#heritage .wrap, #events .wrap, #notices .wrap, #gallery .wrap { grid-template-columns: minmax(0, 1fr); }
+
+/* Heritage guide */
+.hcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 1040px) { .hcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hcards { grid-template-columns: 1fr; } }
+.hcard { display: grid; gap: 0.7rem; align-content: start; padding: 1.75rem; border-radius: 22px; background: var(--ground-2); }
+.hcard p { color: var(--ink-2); }
+.hcard .goto { justify-self: start; background: none; border: 0; padding: 0; font: 700 1rem/1.4 var(--body); cursor: pointer; }
+
+/* Events */
+.events { display: grid; gap: 1.25rem; }
+.event { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.75rem 2rem; padding: clamp(1.4rem, 3vw, 2rem); border-radius: 22px; background: var(--ground-2); }
+@media (max-width: 680px) { .event { grid-template-columns: 1fr; } }
+.ev-date { display: grid; gap: 0.25rem; align-content: start; }
+.ev-date b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.15; color: var(--accent); }
+.ev-date span { color: var(--ink-2); font-size: var(--t-small); }
+.ev-date .ph { font-family: var(--body); font-size: 1rem; font-weight: 600; }
+.ev-date span .ph { font-size: inherit; font-weight: 400; }
+.ev-body { display: grid; gap: 0.4rem; align-content: start; }
+.ev-place { font-weight: 600; font-size: var(--t-small); color: var(--ink-2); }
+.ev-body p:not(.ev-place) { color: var(--ink-2); }
+.empty { color: var(--ink-2); }
+
+/* Notices */
+.notices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 760px) { .notices { grid-template-columns: 1fr; } }
+.notice { display: grid; gap: 0.5rem; align-content: start; padding: clamp(1.4rem, 3vw, 2rem); border-radius: 22px; background: var(--ground); }
+.notice time, .notice .nt-date { font-weight: 600; font-size: var(--t-small); color: var(--accent); }
+.notice p { color: var(--ink-2); }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; }
+.gal-item { display: grid; gap: 0.5rem; margin: 0; }
+.gal-item button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; overflow: hidden; line-height: 0; transition: transform 160ms var(--ease-out); }
+.gal-item button:active { transform: scale(0.98); }
+.gal-item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.gal-item figcaption { font-size: var(--t-small); color: var(--ink-2); }
+.gal-send { display: grid; gap: 0.5rem; align-content: center; justify-items: start; padding: 1.5rem; border-radius: 16px; background: var(--ground); aspect-ratio: 4 / 3; text-decoration: none; color: var(--ink); }
+.gal-send b { font-size: 1.15rem; }
+.gal-send span { color: var(--ink-2); font-size: var(--t-small); }
+.gal-send .tlink { color: var(--accent); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); width: 100%; }
+.lightbox::backdrop { background: rgba(20, 8, 6, 0.86); }
+.lightbox figure { display: grid; gap: 0.75rem; margin: 0; }
+.lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 14px; display: block; }
+.lightbox figcaption { color: #fff6e8; font-size: var(--t-small); }
+.lightbox .btn { margin-top: 1rem; }
+
+/* Join form */
+.join .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+@media (max-width: 880px) { .join .wrap { grid-template-columns: 1fr; } }
+.join-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; padding: clamp(1.4rem, 3vw, 2rem); border-radius: 22px; background: var(--ground-2); }
+@media (max-width: 560px) { .join-form { grid-template-columns: 1fr; } }
+.join-form .full { grid-column: 1 / -1; }
+.join-form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: var(--t-small); }
+.join-form input, .join-form select, .join-form textarea { font: 400 1rem/1.4 var(--body); color: var(--ink); background: var(--ground); border: 0; border-radius: 12px; padding: 0.8em 0.95em; width: 100%; }
+.join-form textarea { resize: vertical; }
+.join-form [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.form-err { color: var(--accent); font-weight: 600; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.form-note { color: var(--ink-2); font-size: var(--t-small); }
 
 /* Entrances, added by script below the first screen only */
 @media (prefers-reduced-motion: no-preference) {
@@ -277,9 +341,10 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     <nav class="nav" aria-label="Sections" data-i18n-attr="aria-label:a8">
       <ul>
         <li><a href="#about" data-i18n="t0">About</a></li>
-        <li><a href="#square" data-i18n="t1">The square</a></li>
-        <li><a href="#work" data-i18n="t2">Our work</a></li>
-        <li><a href="#history" data-i18n="t3">History</a></li>
+        <li><a href="#heritage" data-i18n="n_her">Heritage</a></li>
+        <li><a href="#events" data-i18n="n_ev">Events</a></li>
+        <li><a href="#notices" data-i18n="n_nt">Notices</a></li>
+        <li><a href="#gallery" data-i18n="n_gal">Gallery</a></li>
         <li><a href="#committee" data-i18n="t4">Committee</a></li>
       </ul>
     </nav>
@@ -371,6 +436,36 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </div>
   </section>
 
+  <section class="sec" id="heritage">
+    <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
+      <div class="sec-head">
+        <h2 class="rise" data-i18n="h_h2">Temples and shrines of Ason</h2>
+        <p class="lead rise" style="--i:1" data-i18n="h_lead">A short guide to the temples around the square. Press Show on map to find each one.</p>
+      </div>
+      <div class="hcards">
+        <article class="hcard rise" style="--i:0">
+          <h3 data-i18n="h_annapurna_t">Annapurna Ajima</h3>
+          <p data-i18n="h_annapurna_p">Also called Asanmaru Ajima, she presides over Ason. She is the goddess of abundant grain and the patron deity of the neighbourhood.</p>
+          <button class="tlink goto" type="button" data-goto="annapurna" data-i18n="h_btn">Show on map</button>
+        </article>
+        <article class="hcard rise" style="--i:1">
+          <h3 data-i18n="h_ganesh_t">Ganesh (Ganedya)</h3>
+          <p data-i18n="h_ganesh_p">A temple of Ganesh stands on the northern side of the square.</p>
+          <button class="tlink goto" type="button" data-goto="ganesh" data-i18n="h_btn">Show on map</button>
+        </article>
+        <article class="hcard rise" style="--i:2">
+          <h3 data-i18n="h_narayan_t">Narayan</h3>
+          <p data-i18n="h_narayan_p">A small temple to Narayan stands on the north-western side of the square.</p>
+          <button class="tlink goto" type="button" data-goto="narayan" data-i18n="h_btn">Show on map</button>
+        </article>
+        <article class="hcard rise" style="--i:3">
+          <h3><span class="ph" data-ph="Another temple or shrine (name)" data-i18n="h_x_t">Another temple or shrine</span></h3>
+          <p><span class="ph" data-ph="Another temple or shrine (description)" data-i18n="h_x_p">Name and a few lines about another shrine in Ason that the committee wants to include.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="work">
     <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
       <div class="sec-head">
@@ -394,6 +489,26 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <p><span class="ph" data-ph="Another area of work (description)" data-i18n="t36">Describe other regular work, such as relief after the 2015 earthquake, if the Samiti did it.</span></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="events">
+    <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
+      <div class="sec-head">
+        <h2 class="rise" data-i18n="e_h2">Events and festivals</h2>
+        <p class="lead rise" style="--i:1" data-i18n="e_lead">Upcoming festivals, jatras and Samiti meetings, with dates in Bikram Sambat and the Gregorian calendar.</p>
+      </div>
+      <div class="events" id="events-list" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec strip" id="notices">
+    <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
+      <div class="sec-head">
+        <h2 class="rise" data-i18n="nt_h2">Notice board</h2>
+        <p class="lead rise" style="--i:1" data-i18n="nt_lead">News and announcements from the committee.</p>
+      </div>
+      <div class="notices" id="notices-list" aria-live="polite"></div>
     </div>
   </section>
 
@@ -438,6 +553,16 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     </div>
   </section>
 
+  <section class="sec strip" id="gallery">
+    <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
+      <div class="sec-head">
+        <h2 class="rise" data-i18n="g_h2">Photo gallery</h2>
+        <p class="lead rise" style="--i:1" data-i18n="g_lead">Festivals, the square and the Samiti's work. Tap a photo to see it larger.</p>
+      </div>
+      <div class="gallery" id="gallery-list"></div>
+    </div>
+  </section>
+
   <section class="sec committee" id="committee">
     <div class="wrap">
       <h2 class="rise" data-i18n="t52">The committee</h2>
@@ -455,10 +580,43 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     <div class="wrap">
       <h2 class="rise" data-i18n="t59">Help at the next Pahan Charhe</h2>
       <p class="rise" style="--i:1"><span class="ph" data-ph="How volunteers can help at Pahan Charhe" data-i18n="t60">How to volunteer: who to contact, when to arrive and what volunteers do on the day.</span></p>
-      <a class="btn light rise" style="--i:2" href="#footer-contact" data-i18n="t5">Contact us</a>
+      <a class="btn light rise" style="--i:2" href="#join" data-i18n="cta_join">Sign up to help</a>
+    </div>
+  </section>
+  <section class="sec join" id="join">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="rise" data-i18n="j_h2">Volunteer or become a member</h2>
+        <p class="lead rise" style="--i:1" data-i18n="j_lead">Fill this in and press Send. Your email app opens with everything filled in, ready to send to the Samiti.</p>
+      </div>
+      <form class="join-form rise" id="join-form" novalidate>
+        <label class="full"><span data-i18n="j_name">Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="j_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label><span data-i18n="j_email">Email (optional)</span><input name="email" type="email" autocomplete="email"></label>
+        <label class="full"><span data-i18n="j_want">I would like to</span>
+          <select name="want">
+            <option value="Volunteer at Pahan Charhe" data-i18n="j_o1">Volunteer at Pahan Charhe</option>
+            <option value="Become a member" data-i18n="j_o2">Become a member</option>
+            <option value="Both" data-i18n="j_o3">Both</option>
+            <option value="Something else" data-i18n="j_o4">Something else</option>
+          </select>
+        </label>
+        <label class="full"><span data-i18n="j_tole">Tole or address</span><input name="tole" autocomplete="street-address"></label>
+        <label class="full"><span data-i18n="j_msg">Message (optional)</span><textarea name="message" rows="4"></textarea></label>
+        <p class="form-err full" id="join-err" role="alert" hidden data-i18n="j_err">Please add your name and phone number.</p>
+        <div class="full form-foot">
+          <button class="btn" type="submit" data-i18n="j_send">Send</button>
+          <span class="form-note" data-i18n="j_note">Goes to contact@asonsewasamiti.com.np</span>
+        </div>
+      </form>
     </div>
   </section>
 </main>
+
+<dialog class="lightbox" id="lightbox">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="btn light" type="button" id="lb-close" data-i18n="lb_close">Close</button>
+</dialog>
 
 <footer class="footer">
   <div class="wrap">
@@ -474,7 +632,12 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <li><a href="#square" data-i18n="t1">The square</a></li>
           <li><a href="#work" data-i18n="t2">Our work</a></li>
           <li><a href="#history" data-i18n="t3">History</a></li>
+          <li><a href="#heritage" data-i18n="n_her">Heritage</a></li>
+          <li><a href="#events" data-i18n="n_ev">Events</a></li>
+          <li><a href="#notices" data-i18n="n_nt">Notices</a></li>
+          <li><a href="#gallery" data-i18n="n_gal">Gallery</a></li>
           <li><a href="#committee" data-i18n="t4">Committee</a></li>
+          <li><a href="#join" data-i18n="n_join">Join us</a></li>
         </ul>
       </div>
       <div>
@@ -542,8 +705,98 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     c.addEventListener('click', function () { show(c.getAttribute('data-spot')); });
   });
 
+  // Events, notices and gallery come from data/*.json so the committee can update them without touching the design
+  var onLang = [];
+  var UI = {"en": {"dateTbc": "Date to be confirmed", "date2Tbc": "BS date to be confirmed", "evName": "Event name", "evPlace": "Place", "evText": "A line or two about the event.", "noEvents": "No upcoming events yet. Check back soon.", "noNotices": "No notices yet.", "ntTitle": "Notice title", "ntText": "Notice text", "ntDate": "Date", "photo": "Photo", "credit": "photographer", "send": "Send us your photos", "sendSub": "Email them with your name, so we can credit you.", "sendLink": "Email photos"}, "ne": {"dateTbc": "मिति तय हुन बाँकी", "date2Tbc": "ईस्वी मिति तय हुन बाँकी", "evName": "कार्यक्रमको नाम", "evPlace": "स्थान", "evText": "कार्यक्रमबारे एक-दुई वाक्य।", "noEvents": "अहिलेसम्म कुनै आगामी कार्यक्रम छैन। छिट्टै फेरि हेर्नुहोस्।", "noNotices": "अहिलेसम्म कुनै सूचना छैन।", "ntTitle": "सूचनाको शीर्षक", "ntText": "सूचनाको विवरण", "ntDate": "मिति", "photo": "तस्बिर", "credit": "फोटोग्राफर", "send": "आफ्ना तस्बिर पठाउनुहोस्", "sendSub": "श्रेय दिन सकियोस् भनेर आफ्नो नामसहित इमेलमा पठाउनुहोस्।", "sendLink": "तस्बिर इमेल गर्नुहोस्"}};
+  function tr(key) { return UI[lang][key]; }
+  function digits(x) { return lang === 'ne' ? String(x).replace(/[0-9]/g, function (d) { return '०१२३४५६७८९'[d]; }) : String(x); }
+  function pick(o) { if (o == null) return null; if (typeof o === 'string') return o; return o[lang] || o.en || o.ne || ''; }
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function para(x) { return esc(x).replace(/\n/g, '<br>'); }
+  function ph(label, text) { return '<span class="ph" data-ph="' + esc(label) + '">' + esc(text) + '</span>'; }
+  // null means "still to be filled in" and shows a highlighted placeholder; a missing or empty field is left out
+  function field(o, label, text, fmt) { if (o === null) return ph(label, text); var v = pick(o); return v ? (fmt || esc)(v) : ''; }
+  var data = { events: [], notices: [], gallery: [] };
+  function load(name) {
+    return fetch('data/' + name + '.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; })
+      .then(function (d) { data[name] = Array.isArray(d) ? d : []; });
+  }
+  var today = new Date().toISOString().slice(0, 10);
+  function renderEvents() {
+    var box = document.getElementById('events-list');
+    var items = data.events.filter(function (e) { return !e.iso || e.iso >= today; })
+      .sort(function (a, b) { return (a.iso || '9999').localeCompare(b.iso || '9999'); });
+    if (!items.length) { box.innerHTML = '<p class="empty">' + esc(tr('noEvents')) + '</p>'; return; }
+    box.innerHTML = items.map(function (e) {
+      var dg = function (v) { return esc(digits(v)); }, ne = lang === 'ne';
+      var bs = field(e.date_bs, 'Event date (BS)', tr(ne ? 'dateTbc' : 'date2Tbc'), dg);
+      var ad = field(e.date_ad, 'Event date (AD)', tr(ne ? 'date2Tbc' : 'dateTbc'), dg);
+      var first = lang === 'ne' ? bs : ad, second = lang === 'ne' ? ad : bs;
+      var place = field(e.place, 'Event place', tr('evPlace'));
+      var text = field(e.text, 'Event details', tr('evText'), para);
+      return '<article class="event"><div class="ev-date"><b>' + first + '</b>' + (second ? '<span>' + second + '</span>' : '') + '</div>' +
+        '<div class="ev-body"><h3>' + field(e.title, 'Event name', tr('evName')) + '</h3>' +
+        (place ? '<p class="ev-place">' + place + '</p>' : '') + (text ? '<p>' + text + '</p>' : '') + '</div></article>';
+    }).join('');
+  }
+  function renderNotices() {
+    var box = document.getElementById('notices-list');
+    var items = data.notices.slice().sort(function (a, b) { return (b.iso || '').localeCompare(a.iso || ''); });
+    if (!items.length) { box.innerHTML = '<p class="empty">' + esc(tr('noNotices')) + '</p>'; return; }
+    box.innerHTML = items.map(function (n) {
+      var date = field(n.date, 'Notice date', tr('ntDate'), function (v) { return esc(digits(v)); });
+      var text = field(n.text, 'Notice text', tr('ntText'), para);
+      return '<article class="notice">' + (date ? '<span class="nt-date">' + date + '</span>' : '') +
+        '<h3>' + field(n.title, 'Notice title', tr('ntTitle')) + '</h3>' + (text ? '<p>' + text + '</p>' : '') + '</article>';
+    }).join('');
+  }
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  function renderGallery() {
+    var box = document.getElementById('gallery-list');
+    box.innerHTML = data.gallery.map(function (g, i) {
+      var cap = field(g.caption, 'Photo caption', '');
+      var credit = field(g.credit, 'Photo credit', tr('credit'));
+      return '<figure class="gal-item"><button type="button" data-i="' + i + '"><img src="' + esc(g.src) + '" alt="' + esc(pick(g.alt) || '') + '" loading="lazy" width="800" height="600"></button>' +
+        '<figcaption>' + cap + (credit ? (cap ? ' · ' : '') + esc(tr('photo')) + ': ' + credit : '') + '</figcaption></figure>';
+    }).join('') +
+      '<a class="gal-send" href="mailto:contact@asonsewasamiti.com.np?subject=' + encodeURIComponent('Photos for the website') + '"><b>' + esc(tr('send')) + '</b><span>' + esc(tr('sendSub')) + '</span><span class="tlink">' + esc(tr('sendLink')) + '</span></a>';
+  }
+  document.getElementById('gallery-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    var fig = b.parentNode; lbImg.src = b.querySelector('img').src; lbImg.alt = b.querySelector('img').alt;
+    lbCap.innerHTML = fig.querySelector('figcaption').innerHTML;
+    if (lb.showModal) lb.showModal();
+  });
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  function renderAll() { renderEvents(); renderNotices(); renderGallery(); }
+  onLang.push(renderAll);
+  renderAll();
+  Promise.all([load('events'), load('notices'), load('gallery')]).then(renderAll);
+
+  // Heritage guide: jump to the map and show that place
+  document.querySelectorAll('.goto').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-goto')); map.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
+  });
+
+  // Volunteer and membership form: opens the visitor's email app with the details filled in
+  var form = document.getElementById('join-form'), err = document.getElementById('join-err');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, bad = false;
+    ['name', 'phone'].forEach(function (n) { var empty = !f[n].value.trim(); f[n].setAttribute('aria-invalid', String(empty)); bad = bad || empty; });
+    err.hidden = !bad; if (bad) { (f.name.value.trim() ? f.phone : f.name).focus(); return; }
+    var body = [
+      'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim(), 'Email: ' + f.email.value.trim(),
+      'I would like to: ' + f.want.value, 'Tole or address: ' + f.tole.value.trim(), '', f.message.value.trim()
+    ].join('\n');
+    location.href = 'mailto:contact@asonsewasamiti.com.np?subject=' + encodeURIComponent('Sign-up: ' + f.want.value + ' - ' + f.name.value.trim()) + '&body=' + encodeURIComponent(body);
+  });
+
   // English / Nepali switch, remembered between visits; ?lang=ne or ?lang=en in the link also works
-  var NE = {"y1": "समितिको प्रतीकचिह्नमा अंकित वर्ष, करिब सन् १९९०–९१।", "t0": "हाम्रोबारे", "t1": "चोक", "t2": "हाम्रो काम", "t3": "इतिहास", "t4": "कार्यसमिति", "t5": "सम्पर्क गर्नुहोस्", "t6": "वि.सं.&nbsp;२०४७ देखि असनको सेवामा", "t7": "असन सेवा समिति काठमाडौंको मुटुमा छवटा सडक मिल्ने पुरानो बजार चोक, असनका नेवार बासिन्दाहरूको सामुदायिक संस्था हो।", "t8": "हाम्रोबारे", "t9": "हामी के गर्छौं", "t10": "असन, काठमाडौं", "t11": "स्थापना, करिब सन् १९९०–९१", "t12": "अन्नपूर्ण अजिमाको मन्दिर, अगाडि सयपत्रीका माला बिक्रीमा।", "t13": "माथिबाट देखिएको असन चोक, एउटा पुरानो तस्बिरमा।", "t14": "चोकको हेरचाह गर्ने छिमेकीहरू", "t15": "टोलका सडक र सार्वजनिक स्थलसँग जोडिएका विषयमा समितिले असनमा बस्ने र व्यापार गर्नेहरूको आवाज उठाउँछ।", "t16": "हरेक वर्ष पाहाँ चह्रे पर्व असनमा आउँदा समितिले भीडको व्यवस्थापन र सहजीकरण गर्छ।", "t17": "लक्ष्य: समिति किन छ र केका लागि काम गर्छ भन्ने बारे समितिकै शब्दमा एक-दुई वाक्य।", "t18": "स्थापनाको कथा: वि.सं. २०४७ मा समिति कसले र किन सुरु गरे।", "t19": "दर्ता भएको भए, दर्ता कार्यालय र नम्बर।", "t20": "हाम्रो इतिहास", "t21": "मन्दिरदेखि बजारसम्म", "t22": "नक्सामा असन हेर्नुहोस्, र तलको कुनै ठाउँ थिचेर त्यसबारे पढ्नुहोस्।", "t23": "अन्नपूर्ण अजिमा", "t24": "गणेश", "t25": "नारायण", "t26": "द्यः ल्वाकेगु", "t27": "<a href=\"https://www.google.com/maps/search/?api=1&amp;query=Asan+Tole,+Kathmandu\" target=\"_blank\" rel=\"noopener\">गुगल नक्सामा खोल्नुहोस्</a>। ठाउँबारेका टिप्पणी विकिपिडियाको असन पृष्ठमा आधारित छन्।", "t28": "असन बजारको एउटा पसल।", "t29": "छतबाट देखिएको चोक र यसको मन्दिर।", "t30": "सन् २००७ देखि २०२२ सम्मका समाचारअनुसार समिति चिनिने कामहरू।", "t31": "पाहाँ चह्रेको भीड", "t32": "हरेक वर्ष द्यः ल्वाकेगुमा लुम्री अजिमा र कंगा अजिमाका खट चोकमा भेट हुँदा समितिले असनको भीड व्यवस्थापन गर्छ।", "t33": "बासिन्दाहरूको आवाज", "t34": "सार्वजनिक स्थलका विषयमा समितिले असनका बासिन्दाहरूको पक्ष राख्छ। सन् २००७ मा दमकल छिर्न सकोस् भनेर चोक खाली गराउने स्थानीयहरूको तर्फबाट समितिका अध्यक्षले कुरा राखेका थिए।", "t35": "अर्को कार्यक्षेत्र", "t36": "समितिले गर्ने अन्य नियमित काम, जस्तै २०७२ सालको भूकम्पपछिको राहत, गरेको भए यहाँ लेख्नुहोस्।", "t37": "अभिलेखमा रहेका क्षणहरू", "t38": "समितिको प्रतीकचिह्न र समाचारले अहिलेसम्म बताएका कुरा।", "t39": "वि.सं. २०४७", "t40": "२००७", "t41": "२०२०", "t42": "२०२२", "t43": "समितिको स्थापना", "t44": "स्थापनाबारे छोटो टिप्पणी।", "t45": "दमकलका लागि चोक खाली", "t46": "मखन क्षेत्रमा लागेको आगोसम्म दमकल पुग्न नसकेपछि असनका बासिन्दाहरूले ५०० भन्दा बढी सडक व्यापारी हटाउने निर्णय गरे। तत्कालीन अध्यक्ष यज्ञरत्न तुलाधरले स्थानीयहरूको तर्फबाट कुरा राखे।", "t47": "लकडाउनमा पर्व", "t48": "कोरोनाभाइरस संकटका कारण पाहाँ चह्रे लकडाउनमा पर्‍यो। पूर्वअध्यक्ष यज्ञरत्न तुलाधरले द्यः ल्वाकेगु र असनमा यसको महत्त्वबारे सञ्चारमाध्यमलाई बताए।", "t49": "भीड फेरि फर्कियो", "t50": "तीन वर्षपछि पाहाँ चह्रे असनमा फर्कियो, र समितिले फेरि भीड व्यवस्थापन गर्‍यो।", "t51": "समाचारमा", "t52": "कार्यसमिति", "t53": "चन्दन दास राजभण्डारी", "t54": "अध्यक्ष", "t55": "पदाधिकारीको नाम", "t56": "पद", "t57": "यज्ञरत्न तुलाधर", "t58": "पूर्वअध्यक्ष, सन् २००७ मा अध्यक्ष", "t59": "आउँदो पाहाँ चह्रेमा सघाउनुहोस्", "t60": "स्वयंसेवा कसरी गर्ने: कसलाई सम्पर्क गर्ने, कति बेला आइपुग्ने र त्यस दिन स्वयंसेवकहरूले के गर्छन्।", "t61": "असन सेवा समिति", "t62": "साइटम्याप", "t63": "सामाजिक सञ्जाल", "t64": "फेसबुक वा अन्य पेज", "t65": "सम्पर्क", "t66": "असन डबली, असन चोक, काठमाडौं", "t67": "फोन नम्बर", "t68": "बैठक: <span class=\"ph\" data-ph=\"Meeting day and time\">दिन र समय</span>", "t69": "तस्बिर: <span class=\"ph\" data-ph=\"Photo credits (who took each photo)\">फोटोग्राफर</span> · © <span class=\"ph\" data-ph=\"Copyright year\">वर्ष</span> असन सेवा समिति", "t70": "साथै: <a href=\"https://english.onlinekhabar.com/paachahre-vigour-kathmandu-festival.html\">Paachahre regains its innate vigour after 3 years</a> (OnlineKhabar English, 2022) र <a href=\"https://myrepublica.nagariknetwork.com/news/asan-shut-to-protest-against-mandatory-pan-provision\">Asan shut to protest against mandatory PAN provision</a> (Republica)।"};
+  var NE = {"y1": "समितिको प्रतीकचिह्नमा अंकित वर्ष, करिब सन् १९९०–९१।", "t0": "हाम्रोबारे", "t1": "चोक", "t2": "हाम्रो काम", "t3": "इतिहास", "t4": "कार्यसमिति", "t5": "सम्पर्क गर्नुहोस्", "t6": "वि.सं.&nbsp;२०४७ देखि असनको सेवामा", "t7": "असन सेवा समिति काठमाडौंको मुटुमा छवटा सडक मिल्ने पुरानो बजार चोक, असनका नेवार बासिन्दाहरूको सामुदायिक संस्था हो।", "t8": "हाम्रोबारे", "t9": "हामी के गर्छौं", "t10": "असन, काठमाडौं", "t11": "स्थापना, करिब सन् १९९०–९१", "t12": "अन्नपूर्ण अजिमाको मन्दिर, अगाडि सयपत्रीका माला बिक्रीमा।", "t13": "माथिबाट देखिएको असन चोक, एउटा पुरानो तस्बिरमा।", "t14": "चोकको हेरचाह गर्ने छिमेकीहरू", "t15": "टोलका सडक र सार्वजनिक स्थलसँग जोडिएका विषयमा समितिले असनमा बस्ने र व्यापार गर्नेहरूको आवाज उठाउँछ।", "t16": "हरेक वर्ष पाहाँ चह्रे पर्व असनमा आउँदा समितिले भीडको व्यवस्थापन र सहजीकरण गर्छ।", "t17": "लक्ष्य: समिति किन छ र केका लागि काम गर्छ भन्ने बारे समितिकै शब्दमा एक-दुई वाक्य।", "t18": "स्थापनाको कथा: वि.सं. २०४७ मा समिति कसले र किन सुरु गरे।", "t19": "दर्ता भएको भए, दर्ता कार्यालय र नम्बर।", "t20": "हाम्रो इतिहास", "t21": "मन्दिरदेखि बजारसम्म", "t22": "नक्सामा असन हेर्नुहोस्, र तलको कुनै ठाउँ थिचेर त्यसबारे पढ्नुहोस्।", "t23": "अन्नपूर्ण अजिमा", "t24": "गणेश", "t25": "नारायण", "t26": "द्यः ल्वाकेगु", "t27": "<a href=\"https://www.google.com/maps/search/?api=1&amp;query=Asan+Tole,+Kathmandu\" target=\"_blank\" rel=\"noopener\">गुगल नक्सामा खोल्नुहोस्</a>। ठाउँबारेका टिप्पणी विकिपिडियाको असन पृष्ठमा आधारित छन्।", "t28": "असन बजारको एउटा पसल।", "t29": "छतबाट देखिएको चोक र यसको मन्दिर।", "t30": "सन् २००७ देखि २०२२ सम्मका समाचारअनुसार समिति चिनिने कामहरू।", "t31": "पाहाँ चह्रेको भीड", "t32": "हरेक वर्ष द्यः ल्वाकेगुमा लुम्री अजिमा र कंगा अजिमाका खट चोकमा भेट हुँदा समितिले असनको भीड व्यवस्थापन गर्छ।", "t33": "बासिन्दाहरूको आवाज", "t34": "सार्वजनिक स्थलका विषयमा समितिले असनका बासिन्दाहरूको पक्ष राख्छ। सन् २००७ मा दमकल छिर्न सकोस् भनेर चोक खाली गराउने स्थानीयहरूको तर्फबाट समितिका अध्यक्षले कुरा राखेका थिए।", "t35": "अर्को कार्यक्षेत्र", "t36": "समितिले गर्ने अन्य नियमित काम, जस्तै २०७२ सालको भूकम्पपछिको राहत, गरेको भए यहाँ लेख्नुहोस्।", "t37": "अभिलेखमा रहेका क्षणहरू", "t38": "समितिको प्रतीकचिह्न र समाचारले अहिलेसम्म बताएका कुरा।", "t39": "वि.सं. २०४७", "t40": "२००७", "t41": "२०२०", "t42": "२०२२", "t43": "समितिको स्थापना", "t44": "स्थापनाबारे छोटो टिप्पणी।", "t45": "दमकलका लागि चोक खाली", "t46": "मखन क्षेत्रमा लागेको आगोसम्म दमकल पुग्न नसकेपछि असनका बासिन्दाहरूले ५०० भन्दा बढी सडक व्यापारी हटाउने निर्णय गरे। तत्कालीन अध्यक्ष यज्ञरत्न तुलाधरले स्थानीयहरूको तर्फबाट कुरा राखे।", "t47": "लकडाउनमा पर्व", "t48": "कोरोनाभाइरस संकटका कारण पाहाँ चह्रे लकडाउनमा पर्‍यो। पूर्वअध्यक्ष यज्ञरत्न तुलाधरले द्यः ल्वाकेगु र असनमा यसको महत्त्वबारे सञ्चारमाध्यमलाई बताए।", "t49": "भीड फेरि फर्कियो", "t50": "तीन वर्षपछि पाहाँ चह्रे असनमा फर्कियो, र समितिले फेरि भीड व्यवस्थापन गर्‍यो।", "t51": "समाचारमा", "t52": "कार्यसमिति", "t53": "चन्दन दास राजभण्डारी", "t54": "अध्यक्ष", "t55": "पदाधिकारीको नाम", "t56": "पद", "t57": "यज्ञरत्न तुलाधर", "t58": "पूर्वअध्यक्ष, सन् २००७ मा अध्यक्ष", "t59": "आउँदो पाहाँ चह्रेमा सघाउनुहोस्", "t60": "स्वयंसेवा कसरी गर्ने: कसलाई सम्पर्क गर्ने, कति बेला आइपुग्ने र त्यस दिन स्वयंसेवकहरूले के गर्छन्।", "t61": "असन सेवा समिति", "t62": "साइटम्याप", "t63": "सामाजिक सञ्जाल", "t64": "फेसबुक वा अन्य पेज", "t65": "सम्पर्क", "t66": "असन डबली, असन चोक, काठमाडौं", "t67": "फोन नम्बर", "t68": "बैठक: <span class=\"ph\" data-ph=\"Meeting day and time\">दिन र समय</span>", "t69": "तस्बिर: <span class=\"ph\" data-ph=\"Photo credits (who took each photo)\">फोटोग्राफर</span> · © <span class=\"ph\" data-ph=\"Copyright year\">वर्ष</span> असन सेवा समिति", "t70": "साथै: <a href=\"https://english.onlinekhabar.com/paachahre-vigour-kathmandu-festival.html\">Paachahre regains its innate vigour after 3 years</a> (OnlineKhabar English, 2022) र <a href=\"https://myrepublica.nagariknetwork.com/news/asan-shut-to-protest-against-mandatory-pan-provision\">Asan shut to protest against mandatory PAN provision</a> (Republica)।", "n_her": "सम्पदा", "n_ev": "कार्यक्रम", "n_nt": "सूचना", "n_gal": "तस्बिर", "n_join": "सहभागी हुनुहोस्", "cta_join": "सहयोग गर्न नाम लेखाउनुहोस्", "h_btn": "नक्सामा हेर्नुहोस्", "h_h2": "असनका मन्दिर र देवस्थल", "h_lead": "चोक वरपरका मन्दिरहरूको छोटो परिचय। हरेक मन्दिर भेट्टाउन ‘नक्सामा हेर्नुहोस्’ थिच्नुहोस्।", "h_annapurna_t": "अन्नपूर्ण अजिमा", "h_annapurna_p": "असंमरु अजिमा पनि भनिने उनी असनकी अधिष्ठात्री हुन्। उनी अन्नकी देवी र यस टोलकी संरक्षक देवी हुन्।", "h_ganesh_t": "गणेश (गनेद्यः)", "h_ganesh_p": "चोकको उत्तरतर्फ गणेशको मन्दिर छ।", "h_narayan_t": "नारायण", "h_narayan_p": "चोकको उत्तर-पश्चिमतर्फ नारायणको सानो मन्दिर छ।", "h_x_t": "अर्को मन्दिर वा देवस्थल", "h_x_p": "समितिले समावेश गर्न चाहेको असनको अर्को देवस्थलको नाम र छोटो परिचय।", "e_h2": "कार्यक्रम र पर्व", "e_lead": "आगामी पर्व, जात्रा र समितिका बैठकहरू, विक्रम संवत् र ईस्वी संवत् दुवै मितिमा।", "nt_h2": "सूचना पाटी", "nt_lead": "कार्यसमितिका सूचना र जानकारीहरू।", "g_h2": "तस्बिर संग्रह", "g_lead": "पर्व, चोक र समितिका कामका तस्बिरहरू। ठूलो हेर्न तस्बिर थिच्नुहोस्।", "j_h2": "स्वयंसेवक वा सदस्य बन्नुहोस्", "j_lead": "यो फाराम भरेर ‘पठाउनुहोस्’ थिच्नुहोस्। सबै विवरण भरिएको इमेल खुल्छ, समितिलाई पठाउन तयार।", "j_name": "तपाईंको नाम", "j_phone": "फोन", "j_email": "इमेल (ऐच्छिक)", "j_want": "म चाहन्छु", "j_o1": "पाहाँ चह्रेमा स्वयंसेवा गर्न", "j_o2": "सदस्य बन्न", "j_o3": "दुवै", "j_o4": "अरू केही", "j_tole": "टोल वा ठेगाना", "j_msg": "सन्देश (ऐच्छिक)", "j_err": "कृपया आफ्नो नाम र फोन नम्बर लेख्नुहोस्।", "j_send": "पठाउनुहोस्", "j_note": "contact@asonsewasamiti.com.np मा जान्छ", "lb_close": "बन्द गर्नुहोस्"};
   var NEA = {"a0": "असन सेवा समितिको प्रतीकचिह्न: कमलमाथि कलश, साथमा वर्ष २०४७ र देवनागरीमा नाम", "a1": "असनको दुईतले अन्नपूर्ण अजिमा मन्दिर, अगाडि सयपत्रीका माला बेच्नेहरू बसेका", "a2": "छतबाट देखिएको असन चोकको भीड र पसलहरू, जालीले बेरिएको मन्दिरको छाना र वरिपरि अग्ला घरहरू", "a3": "फलफूल, मेवा र माटाका दियोले भरिएको असनको एउटा पसल", "a4": "माथिबाट देखिएको असन चोक, जालीले बेरिएको मन्दिरको छाना सहित", "a5": "असन सेवा समितिको प्रतीकचिह्न", "a6": "असन चोक, काठमाडौंको गुगल नक्सा", "a7": "उज्यालो र अँध्यारो बीच बदल्नुहोस्", "a8": "खण्डहरू", "a9": "चोक हेर्नुहोस्"};
   var title = { en: document.title, ne: 'असन सेवा समिति' };
   var nodes = document.querySelectorAll('[data-i18n]');
@@ -568,6 +821,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     langBtn.setAttribute('lang', l === 'ne' ? 'en' : 'ne');
     langBtn.setAttribute('aria-label', l === 'ne' ? 'Read this page in English' : 'यो पृष्ठ नेपालीमा पढ्नुहोस्');
     show(current);
+    onLang.forEach(function (f) { f(l); });
     try { localStorage.setItem('lang', l); } catch (e) {}
   }
   langBtn.addEventListener('click', function () { setLang(lang === 'ne' ? 'en' : 'ne'); });
