@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ason Sewa Samiti</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -242,6 +246,14 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 @media (hover: hover) and (pointer: fine) { .footer a:hover { color: var(--gold); } }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--on-footer) 15%, transparent); color: var(--on-footer-2); font-size: var(--t-small); }
 
+/* Language switch */
+.lang-btn { height: 42px; padding: 0 1em; border-radius: 999px; border: 0; background: var(--ground-2); color: var(--ink); cursor: pointer; font: 700 0.95rem/1 var(--body); transition: transform 160ms var(--ease-out), background-color 200ms ease; }
+.lang-btn:active { transform: scale(0.97); }
+@media (max-width: 480px) { .site-head .wrap { column-gap: 0.75rem; } .brand { font-size: 1.1rem; } }
+@media (hover: hover) and (pointer: fine) { .lang-btn:hover { background: var(--map-block); } }
+:root[lang="ne"] h1, :root[lang="ne"] h2 { letter-spacing: 0; line-height: 1.3; }
+:root[lang="ne"] h3, :root[lang="ne"] .lead { line-height: 1.5; }
+
 /* Entrances, added by script below the first screen only */
 @media (prefers-reduced-motion: no-preference) {
   .js .rise { transform: translateY(24px); opacity: 0; transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 75ms); }
@@ -261,22 +273,23 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="badge"><img src="assets/logo-160.webp" alt="" width="42" height="48"></span>Ason Sewa Samiti</a>
-    <nav class="nav" aria-label="Sections">
+    <a class="brand" href="#top"><span class="badge"><img src="assets/logo-160.webp" alt="" width="42" height="48"></span><span data-i18n="t61">Ason Sewa Samiti</span></a>
+    <nav class="nav" aria-label="Sections" data-i18n-attr="aria-label:a8">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#square">The square</a></li>
-        <li><a href="#work">Our work</a></li>
-        <li><a href="#history">History</a></li>
-        <li><a href="#committee">Committee</a></li>
+        <li><a href="#about" data-i18n="t0">About</a></li>
+        <li><a href="#square" data-i18n="t1">The square</a></li>
+        <li><a href="#work" data-i18n="t2">Our work</a></li>
+        <li><a href="#history" data-i18n="t3">History</a></li>
+        <li><a href="#committee" data-i18n="t4">Committee</a></li>
       </ul>
     </nav>
     <div class="head-actions">
-      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark">
+      <button class="lang-btn" id="lang-btn" type="button" lang="ne" aria-label="यो पृष्ठ नेपालीमा पढ्नुहोस्">नेपाली</button>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark" data-i18n-attr="aria-label:a7">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="btn" href="#contact">Contact us</a>
+      <a class="btn" href="#contact" data-i18n="t5">Contact us</a>
     </div>
   </div>
 </header>
@@ -285,37 +298,37 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <span class="hero-logo"><img src="assets/logo-640.webp" alt="Emblem of Ason Sewa Samiti: a ceremonial pot on a lotus, with the year 2047 and the name in Devanagari" width="122" height="140"></span>
-        <h1>Serving Ason since 2047&nbsp;BS</h1>
-        <p class="lead">Ason Sewa Samiti is a community organization of the Newar residents of Ason, the old market square at the heart of Kathmandu where six streets meet.</p>
+        <span class="hero-logo"><img src="assets/logo-640.webp" alt="Emblem of Ason Sewa Samiti: a ceremonial pot on a lotus, with the year 2047 and the name in Devanagari" data-i18n-attr="alt:a0" width="122" height="140"></span>
+        <h1 data-i18n="t6">Serving Ason since 2047&nbsp;BS</h1>
+        <p class="lead" data-i18n="t7">Ason Sewa Samiti is a community organization of the Newar residents of Ason, the old market square at the heart of Kathmandu where six streets meet.</p>
         <div class="hero-actions">
-          <a class="btn" href="#about">About us</a>
-          <a class="tlink" href="#work">What we do</a>
+          <a class="btn" href="#about" data-i18n="t8">About us</a>
+          <a class="tlink" href="#work" data-i18n="t9">What we do</a>
         </div>
-        <p class="hero-meta">Ason, Kathmandu</p>
+        <p class="hero-meta" data-i18n="t10">Ason, Kathmandu</p>
       </div>
       <figure class="hero-photo">
-        <img src="assets/ason-annapurna-temple.webp" alt="The two-tiered Annapurna Ajima temple in Ason, with sellers of marigold garlands sitting in front" width="1200" height="800">
-        <div class="year-tag"><b>२०४७</b><span>Founded, about 1990–91</span></div>
-        <figcaption>The Annapurna Ajima temple, with marigold garlands for sale in front.</figcaption>
+        <img src="assets/ason-annapurna-temple.webp" alt="The two-tiered Annapurna Ajima temple in Ason, with sellers of marigold garlands sitting in front" data-i18n-attr="alt:a1" width="1200" height="800">
+        <div class="year-tag"><b>२०४७</b><span data-i18n="t11">Founded, about 1990–91</span></div>
+        <figcaption data-i18n="t12">The Annapurna Ajima temple, with marigold garlands for sale in front.</figcaption>
       </figure>
     </div>
   </section>
 
   <figure class="wide-photo rise">
-    <img src="assets/ason-square-aerial.webp" alt="Crowds and stalls in Ason square seen from a rooftop, with a temple roof wrapped in netting and tall houses all around" width="1280" height="862" loading="lazy">
-    <div class="wrap"><figcaption>Ason square from above, in an older photograph.</figcaption></div>
+    <img src="assets/ason-square-aerial.webp" alt="Crowds and stalls in Ason square seen from a rooftop, with a temple roof wrapped in netting and tall houses all around" data-i18n-attr="alt:a2" width="1280" height="862" loading="lazy">
+    <div class="wrap"><figcaption data-i18n="t13">Ason square from above, in an older photograph.</figcaption></div>
   </figure>
 
   <section class="sec statement" id="about">
     <div class="wrap">
-      <h2 class="rise">Neighbours looking after the square</h2>
+      <h2 class="rise" data-i18n="t14">Neighbours looking after the square</h2>
       <div class="prose">
-        <p class="lead rise" style="--i:1">The Samiti speaks for the people who live and trade in Ason on matters that affect the neighbourhood's streets and public spaces.</p>
-        <p class="rise" style="--i:2">Every year it manages and facilitates the crowd when the Pahan Charhe festival comes to Ason.</p>
-        <p class="rise" style="--i:3"><span class="ph" data-ph="Mission statement in the Samiti's own words">Mission statement: one or two sentences, in the Samiti's own words, on why it exists and what it works for.</span></p>
-        <p class="rise" style="--i:4"><span class="ph" data-ph="Founding story: who started it and why">Founding story: who started the Samiti in 2047 BS, and what prompted it.</span> <span class="ph" data-ph="Registration status (e.g. District Administration Office)">Registration office and number, if registered.</span></p>
-        <p class="rise" style="--i:5"><a class="tlink" href="#history">Our history</a></p>
+        <p class="lead rise" style="--i:1" data-i18n="t15">The Samiti speaks for the people who live and trade in Ason on matters that affect the neighbourhood's streets and public spaces.</p>
+        <p class="rise" style="--i:2" data-i18n="t16">Every year it manages and facilitates the crowd when the Pahan Charhe festival comes to Ason.</p>
+        <p class="rise" style="--i:3"><span class="ph" data-ph="Mission statement in the Samiti's own words" data-i18n="t17">Mission statement: one or two sentences, in the Samiti's own words, on why it exists and what it works for.</span></p>
+        <p class="rise" style="--i:4"><span class="ph" data-ph="Founding story: who started it and why" data-i18n="t18">Founding story: who started the Samiti in 2047 BS, and what prompted it.</span> <span class="ph" data-ph="Registration status (e.g. District Administration Office)" data-i18n="t19">Registration office and number, if registered.</span></p>
+        <p class="rise" style="--i:5"><a class="tlink" href="#history" data-i18n="t20">Our history</a></p>
       </div>
     </div>
   </section>
@@ -323,35 +336,35 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <section class="sec strip" id="square">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="rise">From the temples to the bazaar</h2>
-        <p class="lead rise" style="--i:1">Find Ason on the map, and tap a place below to read about it.</p>
+        <h2 class="rise" data-i18n="t21">From the temples to the bazaar</h2>
+        <p class="lead rise" style="--i:1" data-i18n="t22">Find Ason on the map, and tap a place below to read about it.</p>
       </div>
       <div class="strip-grid">
       <figure class="map rise" id="map" aria-labelledby="map-title">
         <div class="map-frame">
-          <iframe src="https://maps.google.com/maps?q=Asan+Tole,+Kathmandu&amp;z=18&amp;output=embed" title="Google Map of Ason square, Kathmandu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe src="https://maps.google.com/maps?q=Asan+Tole,+Kathmandu&amp;z=18&amp;output=embed" title="Google Map of Ason square, Kathmandu" data-i18n-attr="title:a6" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-        <div class="map-tabs" role="group" aria-label="Explore the square">
-          <button type="button" aria-pressed="true" data-spot="square">The square</button>
-          <button type="button" aria-pressed="false" data-spot="annapurna">Annapurna Ajima</button>
-          <button type="button" aria-pressed="false" data-spot="ganesh">Ganesh</button>
-          <button type="button" aria-pressed="false" data-spot="narayan">Narayan</button>
-          <button type="button" aria-pressed="false" data-spot="dya">Dya Lwakegu</button>
+        <div class="map-tabs" role="group" aria-label="Explore the square" data-i18n-attr="aria-label:a9">
+          <button type="button" aria-pressed="true" data-spot="square" data-i18n="t1">The square</button>
+          <button type="button" aria-pressed="false" data-spot="annapurna" data-i18n="t23">Annapurna Ajima</button>
+          <button type="button" aria-pressed="false" data-spot="ganesh" data-i18n="t24">Ganesh</button>
+          <button type="button" aria-pressed="false" data-spot="narayan" data-i18n="t25">Narayan</button>
+          <button type="button" aria-pressed="false" data-spot="dya" data-i18n="t26">Dya Lwakegu</button>
         </div>
         <figcaption class="map-caption" id="map-caption" aria-live="polite">
           <b id="map-title">Six streets, one square</b>
           <p>Six streets converge in Ason, and its bazaar sells everything from grain, spices and textiles to electronics and bullion.</p>
         </figcaption>
-        <p class="map-note"><a href="https://www.google.com/maps/search/?api=1&amp;query=Asan+Tole,+Kathmandu" target="_blank" rel="noopener">Open in Google Maps</a>. Place notes follow Wikipedia's Asan page.</p>
+        <p class="map-note" data-i18n="t27"><a href="https://www.google.com/maps/search/?api=1&amp;query=Asan+Tole,+Kathmandu" target="_blank" rel="noopener">Open in Google Maps</a>. Place notes follow Wikipedia's Asan page.</p>
       </figure>
         <div class="strip-photos">
           <figure class="rise" style="--i:1">
-            <img src="assets/ason-market.webp" alt="A crowded stall in Ason piled with fruit, nuts and clay oil lamps" width="1400" height="933" loading="lazy">
-            <figcaption>A stall in the Ason bazaar.</figcaption>
+            <img src="assets/ason-market.webp" alt="A crowded stall in Ason piled with fruit, nuts and clay oil lamps" data-i18n-attr="alt:a3" width="1400" height="933" loading="lazy">
+            <figcaption data-i18n="t28">A stall in the Ason bazaar.</figcaption>
           </figure>
           <figure class="rise" style="--i:2">
-            <img src="assets/ason-square-aerial.webp" alt="Ason square seen from above, with the temple roof wrapped in netting" width="1280" height="862" loading="lazy" style="object-position: 70% 50%">
-            <figcaption>The square and its temple, from a rooftop.</figcaption>
+            <img src="assets/ason-square-aerial.webp" alt="Ason square seen from above, with the temple roof wrapped in netting" data-i18n-attr="alt:a4" width="1280" height="862" loading="lazy" style="object-position: 70% 50%">
+            <figcaption data-i18n="t29">The square and its temple, from a rooftop.</figcaption>
           </figure>
         </div>
       </div>
@@ -361,24 +374,24 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <section class="sec" id="work">
     <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
       <div class="sec-head">
-        <h2 class="rise">What we do</h2>
-        <p class="lead rise" style="--i:1">The work the Samiti is known for, from press coverage between 2007 and 2022.</p>
+        <h2 class="rise" data-i18n="t9">What we do</h2>
+        <p class="lead rise" style="--i:1" data-i18n="t30">The work the Samiti is known for, from press coverage between 2007 and 2022.</p>
       </div>
       <div class="services">
         <article class="service rise">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M14 21v-1a4.5 4.5 0 0 1 8 0v1"/></svg></span>
-          <h3>Crowds at Pahan Charhe</h3>
-          <p>Each year the Samiti manages the crowd in Ason during Dya Lwakegu, when the palanquins of Lumri Ajima and Kanga Ajima meet in the square.</p>
+          <h3 data-i18n="t31">Crowds at Pahan Charhe</h3>
+          <p data-i18n="t32">Each year the Samiti manages the crowd in Ason during Dya Lwakegu, when the palanquins of Lumri Ajima and Kanga Ajima meet in the square.</p>
         </article>
         <article class="service rise" style="--i:1">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg></span>
-          <h3>A voice for residents</h3>
-          <p>The Samiti speaks for Ason's residents on public-space issues. In 2007 its chairman spoke for locals who cleared the square so fire crews could get through.</p>
+          <h3 data-i18n="t33">A voice for residents</h3>
+          <p data-i18n="t34">The Samiti speaks for Ason's residents on public-space issues. In 2007 its chairman spoke for locals who cleared the square so fire crews could get through.</p>
         </article>
         <article class="service rise" style="--i:2">
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
-          <h3><span class="ph" data-ph="Another area of work (title)">Another area of work</span></h3>
-          <p><span class="ph" data-ph="Another area of work (description)">Describe other regular work, such as relief after the 2015 earthquake, if the Samiti did it.</span></p>
+          <h3><span class="ph" data-ph="Another area of work (title)" data-i18n="t35">Another area of work</span></h3>
+          <p><span class="ph" data-ph="Another area of work (description)" data-i18n="t36">Describe other regular work, such as relief after the 2015 earthquake, if the Samiti did it.</span></p>
         </article>
       </div>
     </div>
@@ -387,14 +400,14 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <section class="sec moments" id="history">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="rise">Moments on record</h2>
-        <p class="lead rise" style="--i:1">What the Samiti's emblem and the press tell us so far.</p>
+        <h2 class="rise" data-i18n="t37">Moments on record</h2>
+        <p class="lead rise" style="--i:1" data-i18n="t38">What the Samiti's emblem and the press tell us so far.</p>
       </div>
       <div class="grid-2">
-        <article class="moment rise"><span class="yr">2047 BS</span><h3>The Samiti is founded</h3><p>The year on the Samiti's emblem, around 1990–91 AD. <span class="ph" data-ph="Founding details (history)">A short note on the founding.</span></p></article>
-        <article class="moment rise" style="--i:1"><span class="yr">2007</span><h3>Clearing the square for fire crews</h3><p>Ason residents decided to clear more than 500 street vendors after fire crews could not reach a fire in the Makhan area. Then-chairman Yagya Ratna Tuladhar spoke for the locals.</p></article>
-        <article class="moment rise"><span class="yr">2020</span><h3>The festival under lockdown</h3><p>Pahan Charhe was locked down in the coronavirus crisis. Former chairperson Yagya Ratna Tuladhar told the press about Dya Lwakegu and its place in Ason.</p></article>
-        <article class="moment rise" style="--i:1"><span class="yr">2022</span><h3>The crowds come back</h3><p>Pahan Charhe returned to Ason after three years, with the Samiti again managing the crowd.</p></article>
+        <article class="moment rise"><span class="yr" data-i18n="t39">2047 BS</span><h3 data-i18n="t43">The Samiti is founded</h3><p><span data-i18n="y1">The year on the Samiti's emblem, around 1990–91 AD.</span> <span class="ph" data-ph="Founding details (history)" data-i18n="t44">A short note on the founding.</span></p></article>
+        <article class="moment rise" style="--i:1"><span class="yr" data-i18n="t40">2007</span><h3 data-i18n="t45">Clearing the square for fire crews</h3><p data-i18n="t46">Ason residents decided to clear more than 500 street vendors after fire crews could not reach a fire in the Makhan area. Then-chairman Yagya Ratna Tuladhar spoke for the locals.</p></article>
+        <article class="moment rise"><span class="yr" data-i18n="t41">2020</span><h3 data-i18n="t47">The festival under lockdown</h3><p data-i18n="t48">Pahan Charhe was locked down in the coronavirus crisis. Former chairperson Yagya Ratna Tuladhar told the press about Dya Lwakegu and its place in Ason.</p></article>
+        <article class="moment rise" style="--i:1"><span class="yr" data-i18n="t42">2022</span><h3 data-i18n="t49">The crowds come back</h3><p data-i18n="t50">Pahan Charhe returned to Ason after three years, with the Samiti again managing the crowd.</p></article>
       </div>
     </div>
   </section>
@@ -402,7 +415,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <section class="sec" id="news">
     <div class="wrap" style="display:grid;gap:clamp(2.5rem,5vw,3.5rem)">
       <div class="sec-head">
-        <h2 class="rise">In the press</h2>
+        <h2 class="rise" data-i18n="t51">In the press</h2>
       </div>
       <div class="quotes">
         <figure class="quote featured rise">
@@ -421,18 +434,18 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
           <cite>OnlineKhabar English, 24 March 2020</cite>
         </figure>
       </div>
-      <p class="rise">Also: <a href="https://english.onlinekhabar.com/paachahre-vigour-kathmandu-festival.html">Paachahre regains its innate vigour after 3 years</a> (OnlineKhabar English, 2022) and <a href="https://myrepublica.nagariknetwork.com/news/asan-shut-to-protest-against-mandatory-pan-provision">Asan shut to protest against mandatory PAN provision</a> (Republica).</p>
+      <p class="rise" data-i18n="t70">Also: <a href="https://english.onlinekhabar.com/paachahre-vigour-kathmandu-festival.html">Paachahre regains its innate vigour after 3 years</a> (OnlineKhabar English, 2022) and <a href="https://myrepublica.nagariknetwork.com/news/asan-shut-to-protest-against-mandatory-pan-provision">Asan shut to protest against mandatory PAN provision</a> (Republica).</p>
     </div>
   </section>
 
   <section class="sec committee" id="committee">
     <div class="wrap">
-      <h2 class="rise">The committee</h2>
+      <h2 class="rise" data-i18n="t52">The committee</h2>
       <ul class="roll">
-        <li class="rise"><span class="name">Chandan Das Rajbhandari</span><span class="role">Chairperson</span></li>
-        <li class="rise" style="--i:1"><span class="name"><span class="ph" data-ph="Other officers' names">Officer's name</span></span><span class="role"><span class="ph" data-ph="Officers' roles">Role</span></span></li>
-        <li class="rise" style="--i:2"><span class="name"><span class="ph" data-ph="Other officers' names (2)">Officer's name</span></span><span class="role"><span class="ph" data-ph="Officers' roles (2)">Role</span></span></li>
-        <li class="past rise" style="--i:3"><span class="name">Yagya Ratna Tuladhar</span><span class="role">Former chairperson, chairman in 2007</span></li>
+        <li class="rise"><span class="name" data-i18n="t53">Chandan Das Rajbhandari</span><span class="role" data-i18n="t54">Chairperson</span></li>
+        <li class="rise" style="--i:1"><span class="name"><span class="ph" data-ph="Other officers' names" data-i18n="t55">Officer's name</span></span><span class="role"><span class="ph" data-ph="Officers' roles" data-i18n="t56">Role</span></span></li>
+        <li class="rise" style="--i:2"><span class="name"><span class="ph" data-ph="Other officers' names (2)" data-i18n="t55">Officer's name</span></span><span class="role"><span class="ph" data-ph="Officers' roles (2)" data-i18n="t56">Role</span></span></li>
+        <li class="past rise" style="--i:3"><span class="name" data-i18n="t57">Yagya Ratna Tuladhar</span><span class="role" data-i18n="t58">Former chairperson, chairman in 2007</span></li>
       </ul>
     </div>
   </section>
@@ -440,9 +453,9 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <section class="cta on-dark" id="contact">
     <img src="assets/ason-market.webp" alt="" width="1400" height="933" loading="lazy">
     <div class="wrap">
-      <h2 class="rise">Help at the next Pahan Charhe</h2>
-      <p class="rise" style="--i:1"><span class="ph" data-ph="How volunteers can help at Pahan Charhe">How to volunteer: who to contact, when to arrive and what volunteers do on the day.</span></p>
-      <a class="btn light rise" style="--i:2" href="#footer-contact">Contact us</a>
+      <h2 class="rise" data-i18n="t59">Help at the next Pahan Charhe</h2>
+      <p class="rise" style="--i:1"><span class="ph" data-ph="How volunteers can help at Pahan Charhe" data-i18n="t60">How to volunteer: who to contact, when to arrive and what volunteers do on the day.</span></p>
+      <a class="btn light rise" style="--i:2" href="#footer-contact" data-i18n="t5">Contact us</a>
     </div>
   </section>
 </main>
@@ -451,36 +464,36 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   <div class="wrap">
     <div class="foot-cols">
       <div class="foot-brand">
-        <span class="badge"><img src="assets/logo-640.webp" alt="Emblem of Ason Sewa Samiti" width="105" height="120" loading="lazy"></span>
-        <p>Ason Sewa Samiti</p>
+        <span class="badge"><img src="assets/logo-640.webp" alt="Emblem of Ason Sewa Samiti" data-i18n-attr="alt:a5" width="105" height="120" loading="lazy"></span>
+        <p data-i18n="t61">Ason Sewa Samiti</p>
       </div>
       <div>
-        <h3>Sitemap</h3>
+        <h3 data-i18n="t62">Sitemap</h3>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#square">The square</a></li>
-          <li><a href="#work">Our work</a></li>
-          <li><a href="#history">History</a></li>
-          <li><a href="#committee">Committee</a></li>
+          <li><a href="#about" data-i18n="t0">About</a></li>
+          <li><a href="#square" data-i18n="t1">The square</a></li>
+          <li><a href="#work" data-i18n="t2">Our work</a></li>
+          <li><a href="#history" data-i18n="t3">History</a></li>
+          <li><a href="#committee" data-i18n="t4">Committee</a></li>
         </ul>
       </div>
       <div>
-        <h3>Social</h3>
-        <ul><li><span class="ph" data-ph="Facebook or other social links">Facebook or other pages</span></li></ul>
+        <h3 data-i18n="t63">Social</h3>
+        <ul><li><span class="ph" data-ph="Facebook or other social links" data-i18n="t64">Facebook or other pages</span></li></ul>
       </div>
       <div id="footer-contact">
-        <h3>Contact</h3>
+        <h3 data-i18n="t65">Contact</h3>
         <ul>
-          <li>Ason Dabuli, Ason Chowk, Kathmandu</li>
-          <li><span class="ph" data-ph="Phone number">Phone number</span></li>
+          <li data-i18n="t66">Ason Dabuli, Ason Chowk, Kathmandu</li>
+          <li><span class="ph" data-ph="Phone number" data-i18n="t67">Phone number</span></li>
           <li><a href="mailto:contact@asonsewasamiti.com.np">contact@asonsewasamiti.com.np</a></li>
-          <li>Meets <span class="ph" data-ph="Meeting day and time">day and time</span></li>
+          <li data-i18n="t68">Meets <span class="ph" data-ph="Meeting day and time">day and time</span></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span lang="ne">असन सेवा समिति, काठमाडौं</span>
-      <span>Photos: <span class="ph" data-ph="Photo credits (who took each photo)">photographer</span> · © <span class="ph" data-ph="Copyright year">year</span> Ason Sewa Samiti</span>
+      <span data-i18n="t69">Photos: <span class="ph" data-ph="Photo credits (who took each photo)">photographer</span> · © <span class="ph" data-ph="Copyright year">year</span> Ason Sewa Samiti</span>
     </div>
   </div>
 </footer>
@@ -508,24 +521,59 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
     root.setAttribute('data-theme', dark ? 'light' : 'dark');
   });
 
-  var info = {
+  var info = { en: {
     square: ['Six streets, one square', 'Six streets converge in Ason, and its bazaar sells everything from grain, spices and textiles to electronics and bullion.'],
     annapurna: ['Annapurna Ajima', 'The temple of Annapurna Ajima, also called Asanmaru Ajima, presides over Ason. She is the goddess of abundant grain and the patron deity of the neighbourhood.'],
     ganesh: ['Ganesh temple', 'A temple of Ganesh, also called Ganedya, stands on the northern side of the square.'],
     narayan: ['Narayan temple', 'A small temple to Narayan stands on the north-western side of the square.'],
     dya: ['Dya Lwakegu', 'On the second day of Pahan Charhe the palanquins of Lumri Ajima and Kanga Ajima are carried into Ason and brought to meet. The Samiti manages the crowd around them.']
-  };
+  }, ne: {"square": ["छवटा सडक, एउटा चोक", "असनमा छवटा सडक मिल्छन्, र यहाँको बजारमा अन्न, मसला, कपडादेखि इलेक्ट्रोनिक्स र सुनचाँदीसम्म सबै बिक्छ।"], "annapurna": ["अन्नपूर्ण अजिमा", "असनमा अन्नपूर्ण अजिमा (असंमरु अजिमा) को मन्दिर छ। उनी अन्नकी देवी र यस टोलकी संरक्षक देवी हुन्।"], "ganesh": ["गणेश मन्दिर", "चोकको उत्तरतर्फ गणेश (गनेद्यः) को मन्दिर छ।"], "narayan": ["नारायण मन्दिर", "चोकको उत्तर-पश्चिमतर्फ नारायणको सानो मन्दिर छ।"], "dya": ["द्यः ल्वाकेगु", "पाहाँ चह्रेको दोस्रो दिन लुम्री अजिमा र कंगा अजिमाका खट असनमा ल्याएर भेट गराइन्छ। समितिले त्यहाँको भीड व्यवस्थापन गर्छ।"]} };
   var map = document.getElementById('map');
   var cap = document.getElementById('map-caption');
   var controls = map.querySelectorAll('[data-spot]');
+  var current = 'square', lang = 'en';
   function show(key) {
     controls.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-spot') === key)); });
-    cap.querySelector('b').textContent = info[key][0];
-    cap.querySelector('p').textContent = info[key][1];
+    current = key;
+    cap.querySelector('b').textContent = info[lang][key][0];
+    cap.querySelector('p').textContent = info[lang][key][1];
   }
   controls.forEach(function (c) {
     c.addEventListener('click', function () { show(c.getAttribute('data-spot')); });
   });
+
+  // English / Nepali switch, remembered between visits; ?lang=ne or ?lang=en in the link also works
+  var NE = {"y1": "समितिको प्रतीकचिह्नमा अंकित वर्ष, करिब सन् १९९०–९१।", "t0": "हाम्रोबारे", "t1": "चोक", "t2": "हाम्रो काम", "t3": "इतिहास", "t4": "कार्यसमिति", "t5": "सम्पर्क गर्नुहोस्", "t6": "वि.सं.&nbsp;२०४७ देखि असनको सेवामा", "t7": "असन सेवा समिति काठमाडौंको मुटुमा छवटा सडक मिल्ने पुरानो बजार चोक, असनका नेवार बासिन्दाहरूको सामुदायिक संस्था हो।", "t8": "हाम्रोबारे", "t9": "हामी के गर्छौं", "t10": "असन, काठमाडौं", "t11": "स्थापना, करिब सन् १९९०–९१", "t12": "अन्नपूर्ण अजिमाको मन्दिर, अगाडि सयपत्रीका माला बिक्रीमा।", "t13": "माथिबाट देखिएको असन चोक, एउटा पुरानो तस्बिरमा।", "t14": "चोकको हेरचाह गर्ने छिमेकीहरू", "t15": "टोलका सडक र सार्वजनिक स्थलसँग जोडिएका विषयमा समितिले असनमा बस्ने र व्यापार गर्नेहरूको आवाज उठाउँछ।", "t16": "हरेक वर्ष पाहाँ चह्रे पर्व असनमा आउँदा समितिले भीडको व्यवस्थापन र सहजीकरण गर्छ।", "t17": "लक्ष्य: समिति किन छ र केका लागि काम गर्छ भन्ने बारे समितिकै शब्दमा एक-दुई वाक्य।", "t18": "स्थापनाको कथा: वि.सं. २०४७ मा समिति कसले र किन सुरु गरे।", "t19": "दर्ता भएको भए, दर्ता कार्यालय र नम्बर।", "t20": "हाम्रो इतिहास", "t21": "मन्दिरदेखि बजारसम्म", "t22": "नक्सामा असन हेर्नुहोस्, र तलको कुनै ठाउँ थिचेर त्यसबारे पढ्नुहोस्।", "t23": "अन्नपूर्ण अजिमा", "t24": "गणेश", "t25": "नारायण", "t26": "द्यः ल्वाकेगु", "t27": "<a href=\"https://www.google.com/maps/search/?api=1&amp;query=Asan+Tole,+Kathmandu\" target=\"_blank\" rel=\"noopener\">गुगल नक्सामा खोल्नुहोस्</a>। ठाउँबारेका टिप्पणी विकिपिडियाको असन पृष्ठमा आधारित छन्।", "t28": "असन बजारको एउटा पसल।", "t29": "छतबाट देखिएको चोक र यसको मन्दिर।", "t30": "सन् २००७ देखि २०२२ सम्मका समाचारअनुसार समिति चिनिने कामहरू।", "t31": "पाहाँ चह्रेको भीड", "t32": "हरेक वर्ष द्यः ल्वाकेगुमा लुम्री अजिमा र कंगा अजिमाका खट चोकमा भेट हुँदा समितिले असनको भीड व्यवस्थापन गर्छ।", "t33": "बासिन्दाहरूको आवाज", "t34": "सार्वजनिक स्थलका विषयमा समितिले असनका बासिन्दाहरूको पक्ष राख्छ। सन् २००७ मा दमकल छिर्न सकोस् भनेर चोक खाली गराउने स्थानीयहरूको तर्फबाट समितिका अध्यक्षले कुरा राखेका थिए।", "t35": "अर्को कार्यक्षेत्र", "t36": "समितिले गर्ने अन्य नियमित काम, जस्तै २०७२ सालको भूकम्पपछिको राहत, गरेको भए यहाँ लेख्नुहोस्।", "t37": "अभिलेखमा रहेका क्षणहरू", "t38": "समितिको प्रतीकचिह्न र समाचारले अहिलेसम्म बताएका कुरा।", "t39": "वि.सं. २०४७", "t40": "२००७", "t41": "२०२०", "t42": "२०२२", "t43": "समितिको स्थापना", "t44": "स्थापनाबारे छोटो टिप्पणी।", "t45": "दमकलका लागि चोक खाली", "t46": "मखन क्षेत्रमा लागेको आगोसम्म दमकल पुग्न नसकेपछि असनका बासिन्दाहरूले ५०० भन्दा बढी सडक व्यापारी हटाउने निर्णय गरे। तत्कालीन अध्यक्ष यज्ञरत्न तुलाधरले स्थानीयहरूको तर्फबाट कुरा राखे।", "t47": "लकडाउनमा पर्व", "t48": "कोरोनाभाइरस संकटका कारण पाहाँ चह्रे लकडाउनमा पर्‍यो। पूर्वअध्यक्ष यज्ञरत्न तुलाधरले द्यः ल्वाकेगु र असनमा यसको महत्त्वबारे सञ्चारमाध्यमलाई बताए।", "t49": "भीड फेरि फर्कियो", "t50": "तीन वर्षपछि पाहाँ चह्रे असनमा फर्कियो, र समितिले फेरि भीड व्यवस्थापन गर्‍यो।", "t51": "समाचारमा", "t52": "कार्यसमिति", "t53": "चन्दन दास राजभण्डारी", "t54": "अध्यक्ष", "t55": "पदाधिकारीको नाम", "t56": "पद", "t57": "यज्ञरत्न तुलाधर", "t58": "पूर्वअध्यक्ष, सन् २००७ मा अध्यक्ष", "t59": "आउँदो पाहाँ चह्रेमा सघाउनुहोस्", "t60": "स्वयंसेवा कसरी गर्ने: कसलाई सम्पर्क गर्ने, कति बेला आइपुग्ने र त्यस दिन स्वयंसेवकहरूले के गर्छन्।", "t61": "असन सेवा समिति", "t62": "साइटम्याप", "t63": "सामाजिक सञ्जाल", "t64": "फेसबुक वा अन्य पेज", "t65": "सम्पर्क", "t66": "असन डबली, असन चोक, काठमाडौं", "t67": "फोन नम्बर", "t68": "बैठक: <span class=\"ph\" data-ph=\"Meeting day and time\">दिन र समय</span>", "t69": "तस्बिर: <span class=\"ph\" data-ph=\"Photo credits (who took each photo)\">फोटोग्राफर</span> · © <span class=\"ph\" data-ph=\"Copyright year\">वर्ष</span> असन सेवा समिति", "t70": "साथै: <a href=\"https://english.onlinekhabar.com/paachahre-vigour-kathmandu-festival.html\">Paachahre regains its innate vigour after 3 years</a> (OnlineKhabar English, 2022) र <a href=\"https://myrepublica.nagariknetwork.com/news/asan-shut-to-protest-against-mandatory-pan-provision\">Asan shut to protest against mandatory PAN provision</a> (Republica)।"};
+  var NEA = {"a0": "असन सेवा समितिको प्रतीकचिह्न: कमलमाथि कलश, साथमा वर्ष २०४७ र देवनागरीमा नाम", "a1": "असनको दुईतले अन्नपूर्ण अजिमा मन्दिर, अगाडि सयपत्रीका माला बेच्नेहरू बसेका", "a2": "छतबाट देखिएको असन चोकको भीड र पसलहरू, जालीले बेरिएको मन्दिरको छाना र वरिपरि अग्ला घरहरू", "a3": "फलफूल, मेवा र माटाका दियोले भरिएको असनको एउटा पसल", "a4": "माथिबाट देखिएको असन चोक, जालीले बेरिएको मन्दिरको छाना सहित", "a5": "असन सेवा समितिको प्रतीकचिह्न", "a6": "असन चोक, काठमाडौंको गुगल नक्सा", "a7": "उज्यालो र अँध्यारो बीच बदल्नुहोस्", "a8": "खण्डहरू", "a9": "चोक हेर्नुहोस्"};
+  var title = { en: document.title, ne: 'असन सेवा समिति' };
+  var nodes = document.querySelectorAll('[data-i18n]');
+  nodes.forEach(function (el) { el._en = el.innerHTML; });
+  var anodes = document.querySelectorAll('[data-i18n-attr]');
+  anodes.forEach(function (el) {
+    el._ena = {};
+    el.getAttribute('data-i18n-attr').split(' ').forEach(function (pair) { var a = pair.split(':')[0]; el._ena[a] = el.getAttribute(a); });
+  });
+  var langBtn = document.getElementById('lang-btn');
+  function setLang(l) {
+    lang = l;
+    root.setAttribute('lang', l);
+    document.title = title[l];
+    nodes.forEach(function (el) { el.innerHTML = l === 'ne' ? NE[el.getAttribute('data-i18n')] : el._en; });
+    anodes.forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(' ').forEach(function (pair) {
+        var p = pair.split(':'); el.setAttribute(p[0], l === 'ne' ? NEA[p[1]] : el._ena[p[0]]);
+      });
+    });
+    langBtn.textContent = l === 'ne' ? 'English' : 'नेपाली';
+    langBtn.setAttribute('lang', l === 'ne' ? 'en' : 'ne');
+    langBtn.setAttribute('aria-label', l === 'ne' ? 'Read this page in English' : 'यो पृष्ठ नेपालीमा पढ्नुहोस्');
+    show(current);
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  langBtn.addEventListener('click', function () { setLang(lang === 'ne' ? 'en' : 'ne'); });
+  var startLang = (location.search.match(/[?&]lang=(en|ne)/) || [])[1];
+  if (!startLang) { try { startLang = localStorage.getItem('lang'); } catch (e) {} }
+  if (startLang === 'ne') setLang('ne');
 
   if (!('IntersectionObserver' in window)) return;
   var rises = Array.prototype.filter.call(document.querySelectorAll('.rise'), function (el) {
